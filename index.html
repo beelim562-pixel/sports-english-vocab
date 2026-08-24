@@ -85,14 +85,16 @@
       gap: 12px;
     }
     .pic {
-      background: var(--sky);
+      background: #d7cbb6;
       border-radius: 22px;
       min-height: 280px;
+      aspect-ratio: 1;
+      max-height: 520px;
       display: grid;
       place-items: center;
       overflow: hidden;
     }
-    .pic svg { width: min(100%, 420px); height: auto; display: block; }
+    .pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .word {
       font-family: Fraunces, serif;
       font-size: clamp(48px, 12vw, 84px);
@@ -169,7 +171,7 @@
     <p class="bar"><span id="label">全部</span><span id="step">1 / 1</span></p>
 
     <section class="card" id="learn">
-      <div class="pic" id="pic" aria-hidden="true"></div>
+      <div class="pic" id="pic"></div>
       <h2 class="word" id="en"></h2>
       <p class="zh" id="zh"></p>
       <p class="say" id="say"></p>
@@ -182,7 +184,7 @@
 
     <section class="card quiz" id="quiz">
       <p class="zh" style="font-size:28px">睇圖，揀英文</p>
-      <div class="pic" id="qpic" aria-hidden="true"></div>
+      <div class="pic" id="qpic"></div>
       <div class="choices" id="choices"></div>
       <p class="msg" id="msg"></p>
       <button class="big hear" id="again" type="button">下一題</button>
@@ -217,40 +219,8 @@
       {s:"play", sn:"一齊玩", en:"ball", zh:"波", say:"This is a ball."}
     ];
 
-    function svg(kind) {
-      const frame = (inner) =>
-        `<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img">
-          <rect width="360" height="240" fill="#dceef2"/>
-          <rect x="0" y="168" width="360" height="72" fill="#7bb36a"/>
-          ${inner}
-        </svg>`;
-      const map = {
-        football: '<ellipse cx="180" cy="128" rx="54" ry="52" fill="#f4f4f4" stroke="#18231c" stroke-width="6"/><path d="M160 110h40l8 16-20 22-20-22z" fill="#18231c"/>',
-        kick: '<circle cx="86" cy="186" r="22" fill="#fff" stroke="#18231c" stroke-width="5"/><path d="M150 80c20 8 28 40 16 70l-70 30 10-36 40-18z" fill="#c45c26"/><circle cx="168" cy="62" r="16" fill="#f2c7a0"/>',
-        goal: '<rect x="70" y="40" width="220" height="130" fill="none" stroke="#18231c" stroke-width="10"/><path d="M80 50h200v110H80z" fill="#fff" opacity=".25"/><circle cx="250" cy="150" r="18" fill="#fff" stroke="#18231c" stroke-width="4"/>',
-        run: '<circle cx="150" cy="52" r="16" fill="#f2c7a0"/><path d="M148 72l18 40-40 28 14-34-20-10z" fill="#1d6a48"/><path d="M166 110l50 8M126 130l-36 30" stroke="#18231c" stroke-width="8" fill="none"/>',
-        basketball: '<circle cx="180" cy="120" r="56" fill="#c45c26" stroke="#18231c" stroke-width="6"/><path d="M124 120h112M180 64v112M142 80c28 20 48 20 76 0M142 160c28-20 48-20 76 0" stroke="#18231c" stroke-width="5" fill="none"/>',
-        throw: '<circle cx="86" cy="70" r="20" fill="#c45c26"/><circle cx="210" cy="58" r="16" fill="#f2c7a0"/><path d="M210 76l-10 50 40 8-16-30 30-8z" fill="#1d6a48"/>',
-        hoop: '<ellipse cx="180" cy="70" rx="70" ry="18" fill="none" stroke="#c45c26" stroke-width="12"/><path d="M122 78l18 90h80l18-90" fill="none" stroke="#18231c" stroke-width="4"/><line x1="180" y1="88" x2="180" y2="210" stroke="#8a6a3a" stroke-width="10"/>',
-        jump: '<circle cx="180" cy="46" r="16" fill="#f2c7a0"/><path d="M180 64l20 36-50 10 20-28z" fill="#c45c26"/><path d="M150 200c10-50 50-50 60 0" fill="none" stroke="#18231c" stroke-width="6"/>',
-        tennis: '<circle cx="180" cy="120" r="50" fill="#d6e84a" stroke="#18231c" stroke-width="6"/><path d="M150 90c30 10 40 40 20 70" fill="none" stroke="#fff" stroke-width="6"/>',
-        racket: '<ellipse cx="150" cy="90" rx="46" ry="60" fill="#8fd3c8" stroke="#18231c" stroke-width="8"/><path d="M170 140l70 70" stroke="#8a6a3a" stroke-width="12"/><path d="M120 70h60M150 50v80" stroke="#18231c" stroke-width="3"/>',
-        hit: '<ellipse cx="120" cy="120" rx="36" ry="48" fill="#8fd3c8" stroke="#18231c" stroke-width="7"/><circle cx="230" cy="90" r="22" fill="#d6e84a" stroke="#18231c" stroke-width="5"/>',
-        net: '<rect x="40" y="40" width="280" height="140" fill="#fff" stroke="#18231c" stroke-width="8"/><path d="M40 75h280M40 110h280M40 145h280M100 40v140M160 40v140M220 40v140M280 40v140" stroke="#18231c" stroke-width="3"/>',
-        swim: '<ellipse cx="180" cy="150" rx="90" ry="18" fill="#6cb6d6"/><circle cx="130" cy="110" r="14" fill="#f2c7a0"/><path d="M130 124c30 0 70 8 90 4-20 16-70 18-96 6z" fill="#1d6a48"/>',
-        pool: '<rect x="40" y="70" width="280" height="120" rx="16" fill="#4ea3c7" stroke="#18231c" stroke-width="6"/><path d="M60 110c30 10 40-10 70 0s40-10 70 0 40-10 80 0" fill="none" stroke="#fff" stroke-width="6"/>',
-        water: '<path d="M40 130c40-30 70 20 110 0s70 20 120 0v70H40z" fill="#4ea3c7"/><circle cx="120" cy="150" r="8" fill="#fff"/><circle cx="200" cy="168" r="6" fill="#fff"/>',
-        goggles: '<rect x="90" y="90" width="70" height="46" rx="16" fill="#1d6a48" stroke="#18231c" stroke-width="5"/><rect x="200" y="90" width="70" height="46" rx="16" fill="#1d6a48" stroke="#18231c" stroke-width="5"/><path d="M160 112h40" stroke="#18231c" stroke-width="6"/>',
-        race: '<path d="M40 80h40l-10 90H50z" fill="#c45c26"/><path d="M280 80h40l-10 90h-20z" fill="#1d6a48"/><rect x="80" y="70" width="200" height="24" fill="#fff" stroke="#18231c" stroke-width="4"/>',
-        fast: '<circle cx="130" cy="120" r="28" fill="#c45c26"/><path d="M170 110h90M170 130h70M170 150h50" stroke="#18231c" stroke-width="8"/>',
-        medal: '<circle cx="180" cy="140" r="42" fill="#e2b007" stroke="#18231c" stroke-width="6"/><path d="M150 40h60l-12 70h-36z" fill="#c45c26"/><text x="180" y="152" text-anchor="middle" font-size="28" font-weight="700">1</text>',
-        play: '<circle cx="120" cy="130" r="28" fill="#c45c26"/><circle cx="200" cy="90" r="16" fill="#f2c7a0"/><circle cx="250" cy="90" r="16" fill="#f2c7a0"/><path d="M190 110h70v40h-70z" fill="#1d6a48"/>',
-        team: '<circle cx="110" cy="80" r="16" fill="#f2c7a0"/><circle cx="180" cy="80" r="16" fill="#f2c7a0"/><circle cx="250" cy="80" r="16" fill="#f2c7a0"/><path d="M90 104h40v50H90zm70 0h40v50h-40zm70 0h40v50h-40z" fill="#1d6a48"/>',
-        win: '<path d="M80 150l50-90 50 90 50-90 50 90" fill="none" stroke="#e2b007" stroke-width="16"/><circle cx="180" cy="70" r="18" fill="#e2b007"/>',
-        stop: '<rect x="120" y="50" width="120" height="120" rx="16" fill="#9b2c2c" stroke="#18231c" stroke-width="6"/><rect x="150" y="96" width="60" height="28" fill="#fff"/>',
-        ball: '<circle cx="180" cy="120" r="58" fill="#fff" stroke="#18231c" stroke-width="6"/><path d="M150 90h60l10 30-40 36-40-36z" fill="#18231c"/>'
-      };
-      return frame(map[kind] || map.ball);
+    function pic(w) {
+      return `<img src="images/${w.en}.png" alt="${w.zh}，${w.en}" width="800" height="800">`;
     }
 
     const sports = [{id:"all", label:"全部"}].concat(
@@ -278,7 +248,7 @@
       if (!rows.length) return;
       i = (i + rows.length) % rows.length;
       const w = rows[i];
-      $("pic").innerHTML = svg(w.en);
+      $("pic").innerHTML = pic(w);
       $("en").textContent = w.en;
       $("zh").textContent = w.zh;
       $("say").textContent = w.say;
@@ -303,7 +273,7 @@
       const w = rows[Math.floor(Math.random() * rows.length)];
       const other = rows.filter(x => x.en !== w.en).sort(() => Math.random() - 0.5)[0] || w;
       const opts = [w, other].sort(() => Math.random() - 0.5);
-      $("qpic").innerHTML = svg(w.en);
+      $("qpic").innerHTML = pic(w);
       $("msg").textContent = "慢慢揀。";
       const box = $("choices");
       box.innerHTML = "";

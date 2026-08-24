@@ -9,7 +9,7 @@
 - 撳上一張 / 下一張
 - 「開始小測」：睇圖，揀英文（兩個選擇）
 
-24 個淺白詞：football, kick, goal, run, basketball, throw, hoop, jump, tennis, racket, hit, net, swim, pool, water, goggles, race, fast, medal, play, team, win, stop, ball。
+24 個淺白詞，每張圖用 Grok Image 生成，放喺 `images/`。
 
 ## 網站
 

@@ -3,593 +3,339 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Court English · 英文科運動詞彙</title>
-  <meta name="description" content="英文科學生用的運動詞彙學習頁：分類、例句、發音與小測。">
+  <title>運動英文 · Sports Words</title>
+  <meta name="description" content="給小學生的運動英文圖卡：一張圖、一個詞、聽一聽。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #18231c;
-      --ink-soft: #4a574e;
       --paper: #f3eee3;
-      --paper-2: #e8e0d1;
-      --line: #cfc4b0;
+      --chalk: #fffdf8;
+      --line: #c9bda6;
       --clay: #c45c26;
-      --clay-ink: #7a3010;
       --turf: #1d6a48;
-      --chalk: #fbf7ef;
-      --danger: #9b2c2c;
+      --sky: #dceef2;
       --ok: #1d6a48;
-      --shadow: 0 10px 28px rgba(24, 35, 28, 0.08);
-      --radius: 14px;
+      --bad: #9b2c2c;
     }
-
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html, body { margin: 0; min-height: 100%; }
     body {
-      margin: 0;
-      min-height: 100vh;
       color: var(--ink);
-      background:
-        linear-gradient(180deg, rgba(24,35,28,0.035), transparent 180px),
-        var(--paper);
+      background: var(--paper);
       font-family: "IBM Plex Sans", "Noto Sans TC", sans-serif;
-      line-height: 1.5;
     }
-
-    body::before {
-      content: "";
-      pointer-events: none;
-      position: fixed;
-      inset: 18px;
-      border: 1px solid var(--line);
-      z-index: 0;
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: min(1180px, calc(100% - 40px));
+    .app {
+      width: min(920px, calc(100% - 24px));
       margin: 0 auto;
-      padding: 28px 0 80px;
+      padding: 16px 0 40px;
     }
-
-    header.mast {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 18px 28px;
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
       align-items: end;
-      padding-bottom: 22px;
-      border-bottom: 2px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 12px;
     }
-
-    .kicker {
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      font-size: 12px;
-      color: var(--clay);
-      margin: 0 0 8px;
-    }
-
     h1 {
       font-family: Fraunces, "Songti TC", serif;
-      font-size: clamp(40px, 7vw, 76px);
-      line-height: 0.92;
-      letter-spacing: -0.035em;
+      font-size: clamp(34px, 8vw, 56px);
+      line-height: 0.95;
       margin: 0;
-      text-wrap: pretty;
     }
-
-    .lede {
-      max-width: 34ch;
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 16px;
-    }
-
-    .toolbar {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      margin: 18px 0 14px;
-    }
-
-    .search, button, select {
-      font: inherit;
-    }
-
-    .search {
-      width: 100%;
-      min-height: 48px;
-      border: 1px solid var(--line);
-      background: var(--chalk);
-      color: var(--ink);
-      padding: 12px 14px;
-      border-radius: 999px;
-    }
-
-    .search:focus, button:focus-visible, .chip:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--clay) 55%, white);
-      outline-offset: 2px;
-    }
-
-    .mode, .speak-all {
-      min-height: 48px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--chalk);
-      cursor: pointer;
-    }
-
-    .speak-all {
-      background: transparent;
-      color: var(--ink);
-    }
-
-    .sports {
+    .sub { margin: 6px 0 0; font-size: 20px; }
+    .topics {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      position: sticky;
-      top: 8px;
-      z-index: 3;
-      padding: 8px 0 12px;
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      backdrop-filter: blur(8px);
+      gap: 10px;
+      margin: 16px 0;
     }
-
-    .chip {
-      min-height: 44px;
-      border: 1px solid var(--line);
+    .topic, .big, .choice {
+      font: inherit;
+      cursor: pointer;
+      border: 3px solid var(--ink);
       background: var(--chalk);
       color: var(--ink);
-      border-radius: 999px;
-      padding: 0 14px;
-      cursor: pointer;
+      min-height: 64px;
+      border-radius: 18px;
     }
-
-    .chip[aria-pressed="true"] {
+    .topic {
+      padding: 0 16px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .topic[aria-pressed="true"] {
       background: var(--turf);
-      border-color: var(--turf);
       color: #f4fff8;
+      border-color: var(--turf);
     }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: baseline;
-      margin: 8px 0 18px;
-      color: var(--ink-soft);
-      font-size: 14px;
+    .topic:focus-visible, .big:focus-visible, .choice:focus-visible {
+      outline: 4px solid var(--clay);
+      outline-offset: 3px;
     }
-
-    .count { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-
-    .board {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .sidecard {
-      position: sticky;
-      top: 78px;
-      border: 1px solid var(--line);
+    .card {
       background: var(--chalk);
+      border: 3px solid var(--ink);
+      border-radius: 28px;
       padding: 16px;
-      box-shadow: var(--shadow);
+      display: grid;
+      gap: 12px;
     }
-
-    .sidecard h2 {
-      font-family: Fraunces, serif;
-      font-size: 28px;
-      margin: 0 0 8px;
-      line-height: 1.05;
-    }
-
-    .sidecard p { margin: 0 0 14px; color: var(--ink-soft); font-size: 14px; }
-    .progress {
-      height: 8px;
-      background: var(--paper-2);
+    .pic {
+      background: var(--sky);
+      border-radius: 22px;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
       overflow: hidden;
     }
-    .progress > span {
-      display: block;
-      height: 100%;
-      width: 0;
-      background: var(--clay);
-    }
-
-    .list {
-      display: grid;
-      gap: 10px;
-    }
-
-    .entry {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr auto;
-      gap: 12px 18px;
-      align-items: start;
-      background: var(--chalk);
-      border: 1px solid var(--line);
-      padding: 16px 18px;
-    }
-
-    .entry:hover { border-color: color-mix(in srgb, var(--clay) 45%, var(--line)); }
-
-    .en {
+    .pic svg { width: min(100%, 420px); height: auto; display: block; }
+    .word {
       font-family: Fraunces, serif;
-      font-size: clamp(26px, 4vw, 36px);
-      line-height: 1;
-      letter-spacing: -0.03em;
+      font-size: clamp(48px, 12vw, 84px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      margin: 0;
+      text-align: center;
+    }
+    .zh {
+      text-align: center;
+      font-size: clamp(28px, 6vw, 40px);
+      margin: 0;
+      font-weight: 700;
+    }
+    .say {
+      text-align: center;
+      font-size: 22px;
       margin: 0;
     }
-
-    .pos {
-      display: inline-block;
-      margin-left: 8px;
-      font-family: "IBM Plex Mono", ui-monospace, monospace;
-      font-size: 12px;
-      color: var(--clay-ink);
-      vertical-align: middle;
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr 1fr;
+      gap: 10px;
     }
-
-    .zh { margin: 8px 0 0; font-size: 18px; }
-    .ex { margin: 0; color: var(--ink-soft); }
-    .ex strong { color: var(--ink); font-weight: 600; }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .iconbtn {
-      min-height: 44px;
-      min-width: 44px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      cursor: pointer;
+    .big {
+      font-size: 24px;
+      font-weight: 700;
       padding: 0 12px;
     }
-
-    .iconbtn.known {
-      background: color-mix(in srgb, var(--turf) 16%, var(--chalk));
-      border-color: var(--turf);
+    .big.hear {
+      background: var(--clay);
+      border-color: var(--clay);
+      color: #fff7f0;
     }
-
-    .quiz {
-      display: none;
-      border: 1px solid var(--ink);
-      background: var(--chalk);
-      padding: 22px;
-    }
-
-    .quiz h2 {
-      font-family: Fraunces, serif;
-      font-size: 34px;
-      margin: 0 0 8px;
-    }
-
-    .prompt {
-      font-size: 28px;
-      margin: 10px 0 18px;
-    }
-
-    .choices {
-      display: grid;
-      gap: 8px;
-    }
-
-    .choice {
-      text-align: left;
-      min-height: 48px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-
-    .choice.correct { background: color-mix(in srgb, var(--ok) 18%, white); border-color: var(--ok); }
-    .choice.wrong { background: color-mix(in srgb, var(--danger) 14%, white); border-color: var(--danger); }
-
-    .quiz-bar {
+    .bar {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 16px;
       align-items: center;
+      font-size: 22px;
+      font-weight: 700;
     }
-
-    footer {
-      margin-top: 36px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-      color: var(--ink-soft);
-      font-size: 13px;
+    .quiz { display: none; }
+    .choices { display: grid; gap: 10px; }
+    .choice { font-size: 28px; font-weight: 700; padding: 10px 16px; text-align: left; }
+    .choice.ok { background: color-mix(in srgb, var(--ok) 22%, white); }
+    .choice.no { background: color-mix(in srgb, var(--bad) 16%, white); }
+    .msg {
+      min-height: 36px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 8px 0 0;
     }
-
-    @media (max-width: 860px) {
-      body::before { inset: 10px; }
-      .wrap { width: min(100% - 24px, 1180px); }
-      header.mast, .toolbar, .board, .entry { grid-template-columns: 1fr; }
-      .sidecard { position: static; }
-      .actions { flex-direction: row; }
+    @media (max-width: 700px) {
+      .row { grid-template-columns: 1fr; }
+      .pic { min-height: 220px; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="mast">
+  <div class="app">
+    <header>
       <div>
-        <p class="kicker">English · PE lexicon</p>
-        <h1>Court English</h1>
+        <h1>運動英文</h1>
+        <p class="sub">一張圖 · 一個詞 · 聽一聽</p>
       </div>
-      <p class="lede">英文科運動詞彙場刊。揀運動、聽發音、睇例句，再用小測檢查自己記住未。</p>
+      <button class="big" id="mode" type="button">開始小測</button>
     </header>
 
-    <div class="toolbar">
-      <label class="sr" for="q" style="position:absolute;left:-9999px">搜尋詞彙</label>
-      <input id="q" class="search" type="search" placeholder="搜尋英文、中文或例句…">
-      <button class="mode" id="modeBtn" type="button">小測模式</button>
-      <button class="speak-all" id="nextQuiz" type="button" hidden>下一題</button>
-    </div>
+    <nav class="topics" id="topics" aria-label="運動"></nav>
+    <p class="bar"><span id="label">全部</span><span id="step">1 / 1</span></p>
 
-    <nav class="sports" id="sports" aria-label="運動分類"></nav>
-    <div class="meta-row">
-      <span id="sportLabel">全部運動</span>
-      <span class="count" id="count">0 words</span>
-    </div>
+    <section class="card" id="learn">
+      <div class="pic" id="pic" aria-hidden="true"></div>
+      <h2 class="word" id="en"></h2>
+      <p class="zh" id="zh"></p>
+      <p class="say" id="say"></p>
+      <div class="row">
+        <button class="big" id="prev" type="button">上一張</button>
+        <button class="big hear" id="hear" type="button">聽英文</button>
+        <button class="big" id="next" type="button">下一張</button>
+      </div>
+    </section>
 
-    <div class="board">
-      <aside class="sidecard">
-        <h2 id="sideTitle">詞彙本</h2>
-        <p id="sideCopy">每張詞條有詞性、中文同課堂例句。標記「記住了」會存在這個瀏覽器。</p>
-        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-        <p class="count" id="knownMeta" style="margin-top:10px">0 / 0 remembered</p>
-      </aside>
-
-      <main>
-        <section class="list" id="list" aria-live="polite"></section>
-        <section class="quiz" id="quiz" aria-live="polite">
-          <p class="kicker">Drill</p>
-          <h2>小測</h2>
-          <p id="qMeta">中譯揀英文</p>
-          <p class="prompt" id="qPrompt"></p>
-          <div class="choices" id="choices"></div>
-          <div class="quiz-bar">
-            <span class="count" id="score">0 / 0</span>
-            <button class="mode" id="again" type="button">再出一題</button>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <footer>Court English · 給課堂自學與溫習使用 · 靜音裝置請開喇叭聽發音</footer>
+    <section class="card quiz" id="quiz">
+      <p class="zh" style="font-size:28px">睇圖，揀英文</p>
+      <div class="pic" id="qpic" aria-hidden="true"></div>
+      <div class="choices" id="choices"></div>
+      <p class="msg" id="msg"></p>
+      <button class="big hear" id="again" type="button">下一題</button>
+    </section>
   </div>
 
   <script>
-    const DATA = [
-      {s:"football", sn:"足球", en:"kick-off", pos:"n.", zh:"開球", ex:"The referee blows the whistle for <strong>kick-off</strong>."},
-      {s:"football", sn:"足球", en:"goalkeeper", pos:"n.", zh:"守門員", ex:"The <strong>goalkeeper</strong> saved the penalty."},
-      {s:"football", sn:"足球", en:"offside", pos:"adj.", zh:"越位", ex:"The striker was ruled <strong>offside</strong>."},
-      {s:"football", sn:"足球", en:"corner kick", pos:"n.", zh:"角球", ex:"She took a dangerous <strong>corner kick</strong>."},
-      {s:"football", sn:"足球", en:"free kick", pos:"n.", zh:"自由球", ex:"He scored from a <strong>free kick</strong> outside the box."},
-      {s:"football", sn:"足球", en:"dribble", pos:"v.", zh:"運球", ex:"Don't just <strong>dribble</strong>; look up and pass."},
-      {s:"football", sn:"足球", en:"tackle", pos:"v./n.", zh:"搶截", ex:"That was a fair <strong>tackle</strong>, not a foul."},
-      {s:"football", sn:"足球", en:"equaliser", pos:"n.", zh:"追平的入球", ex:"They scored a late <strong>equaliser</strong>."},
-      {s:"basketball", sn:"籃球", en:"dribble", pos:"v.", zh:"運球", ex:"You must <strong>dribble</strong> when you move with the ball."},
-      {s:"basketball", sn:"籃球", en:"rebound", pos:"n./v.", zh:"籃板", ex:"Grab the <strong>rebound</strong> after every missed shot."},
-      {s:"basketball", sn:"籃球", en:"three-pointer", pos:"n.", zh:"三分球", ex:"She hit a <strong>three-pointer</strong> at the buzzer."},
-      {s:"basketball", sn:"籃球", en:"free throw", pos:"n.", zh:"罰球", ex:"He missed both <strong>free throws</strong>."},
-      {s:"basketball", sn:"籃球", en:"assist", pos:"n.", zh:"助攻", ex:"That pass was a clever <strong>assist</strong>."},
-      {s:"basketball", sn:"籃球", en:"travelling", pos:"n.", zh:"走步", ex:"The referee called <strong>travelling</strong>."},
-      {s:"basketball", sn:"籃球", en:"fast break", pos:"n.", zh:"快攻", ex:"They scored on a <strong>fast break</strong>."},
-      {s:"basketball", sn:"籃球", en:"slam dunk", pos:"n.", zh:"灌籃", ex:"The crowd stood up after the <strong>slam dunk</strong>."},
-      {s:"tennis", sn:"網球", en:"serve", pos:"n./v.", zh:"發球", ex:"Her first <strong>serve</strong> was an ace."},
-      {s:"tennis", sn:"網球", en:"forehand", pos:"n.", zh:"正手", ex:"Hit a deep <strong>forehand</strong> down the line."},
-      {s:"tennis", sn:"網球", en:"backhand", pos:"n.", zh:"反手", ex:"His <strong>backhand</strong> is his weakest shot."},
-      {s:"tennis", sn:"網球", en:"volley", pos:"n./v.", zh:"截擊", ex:"She came to the net and hit a <strong>volley</strong>."},
-      {s:"tennis", sn:"網球", en:"deuce", pos:"n.", zh:"平分", ex:"The game went to <strong>deuce</strong> three times."},
-      {s:"tennis", sn:"網球", en:"break point", pos:"n.", zh:"破發點", ex:"He saved two <strong>break points</strong>."},
-      {s:"tennis", sn:"網球", en:"let", pos:"n.", zh:"擦網重發", ex:"That was a <strong>let</strong>; serve again."},
-      {s:"tennis", sn:"網球", en:"baseline", pos:"n.", zh:"底線", ex:"Stay behind the <strong>baseline</strong> when you return."},
-      {s:"swimming", sn:"游泳", en:"freestyle", pos:"n.", zh:"自由泳", ex:"<strong>Freestyle</strong> is usually the fastest stroke."},
-      {s:"swimming", sn:"游泳", en:"breaststroke", pos:"n.", zh:"蛙泳", ex:"Keep your head steady in <strong>breaststroke</strong>."},
-      {s:"swimming", sn:"游泳", en:"backstroke", pos:"n.", zh:"背泳", ex:"Look at the ceiling when you swim <strong>backstroke</strong>."},
-      {s:"swimming", sn:"游泳", en:"butterfly", pos:"n.", zh:"蝶泳", ex:"<strong>Butterfly</strong> needs a strong kick."},
-      {s:"swimming", sn:"游泳", en:"lane", pos:"n.", zh:"泳道", ex:"Stay in your own <strong>lane</strong> during the race."},
-      {s:"swimming", sn:"游泳", en:"turn", pos:"n.", zh:"轉身", ex:"A fast <strong>turn</strong> can win the heat."},
-      {s:"swimming", sn:"游泳", en:"personal best", pos:"n.", zh:"個人最佳成績", ex:"She swam a new <strong>personal best</strong>."},
-      {s:"swimming", sn:"游泳", en:"false start", pos:"n.", zh:"偷步／搶跳", ex:"A <strong>false start</strong> will get you disqualified."},
-      {s:"athletics", sn:"田徑", en:"sprint", pos:"n./v.", zh:"短跑", ex:"He will <strong>sprint</strong> the last 50 metres."},
-      {s:"athletics", sn:"田徑", en:"hurdle", pos:"n.", zh:"跨欄", ex:"She knocked over the last <strong>hurdle</strong>."},
-      {s:"athletics", sn:"田徑", en:"relay", pos:"n.", zh:"接力", ex:"Pass the baton cleanly in the <strong>relay</strong>."},
-      {s:"athletics", sn:"田徑", en:"long jump", pos:"n.", zh:"跳遠", ex:"Measure your run-up before the <strong>long jump</strong>."},
-      {s:"athletics", sn:"田徑", en:"high jump", pos:"n.", zh:"跳高", ex:"She cleared 1.60 m in the <strong>high jump</strong>."},
-      {s:"athletics", sn:"田徑", en:"javelin", pos:"n.", zh:"標槍", ex:"Keep the <strong>javelin</strong> pointing forward."},
-      {s:"athletics", sn:"田徑", en:"lap", pos:"n.", zh:"一圈", ex:"There is one <strong>lap</strong> to go."},
-      {s:"athletics", sn:"田徑", en:"finish line", pos:"n.", zh:"終點線", ex:"Don't slow down before the <strong>finish line</strong>."},
-      {s:"badminton", sn:"羽毛球", en:"shuttlecock", pos:"n.", zh:"羽毛球", ex:"A damaged <strong>shuttlecock</strong> should be replaced."},
-      {s:"badminton", sn:"羽毛球", en:"smash", pos:"n./v.", zh:"殺球", ex:"That overhead <strong>smash</strong> ended the rally."},
-      {s:"badminton", sn:"羽毛球", en:"drop shot", pos:"n.", zh:"吊球", ex:"A soft <strong>drop shot</strong> can win the point."},
-      {s:"badminton", sn:"羽毛球", en:"clear", pos:"n.", zh:"高遠球", ex:"Hit a high <strong>clear</strong> to buy time."},
-      {s:"badminton", sn:"羽毛球", en:"net shot", pos:"n.", zh:"網前球", ex:"Her <strong>net shot</strong> was too tight to return."},
-      {s:"badminton", sn:"羽毛球", en:"rally", pos:"n.", zh:"對打來回", ex:"It was a long, exciting <strong>rally</strong>."},
-      {s:"badminton", sn:"羽毛球", en:"service court", pos:"n.", zh:"發球區", ex:"Stand inside the <strong>service court</strong> to serve."},
-      {s:"badminton", sn:"羽毛球", en:"fault", pos:"n.", zh:"犯規", ex:"Touching the net is a <strong>fault</strong>."},
-      {s:"volleyball", sn:"排球", en:"serve", pos:"n./v.", zh:"發球", ex:"A jump <strong>serve</strong> is hard to receive."},
-      {s:"volleyball", sn:"排球", en:"set", pos:"n./v.", zh:"托球", ex:"Please <strong>set</strong> the ball high for the spiker."},
-      {s:"volleyball", sn:"排球", en:"spike", pos:"n./v.", zh:"扣球", ex:"She jumped and <strong>spiked</strong> the ball down."},
-      {s:"volleyball", sn:"排球", en:"block", pos:"n./v.", zh:"攔網", ex:"A double <strong>block</strong> stopped the attack."},
-      {s:"volleyball", sn:"排球", en:"dig", pos:"n./v.", zh:"救球", ex:"What a diving <strong>dig</strong>!"},
-      {s:"volleyball", sn:"排球", en:"rotation", pos:"n.", zh:"輪轉", ex:"Check your <strong>rotation</strong> before the serve."},
-      {s:"volleyball", sn:"排球", en:"libero", pos:"n.", zh:"自由人", ex:"The <strong>libero</strong> wears a different colour."},
-      {s:"volleyball", sn:"排球", en:"side out", pos:"n.", zh:"換邊發球", ex:"After the error, it was <strong>side out</strong>."}
+    const WORDS = [
+      {s:"football", sn:"足球", en:"football", zh:"足球", say:"This is a football."},
+      {s:"football", sn:"足球", en:"kick", zh:"踢", say:"I kick the ball."},
+      {s:"football", sn:"足球", en:"goal", zh:"龍門", say:"The ball is in the goal."},
+      {s:"football", sn:"足球", en:"run", zh:"跑", say:"I run to the ball."},
+      {s:"basketball", sn:"籃球", en:"basketball", zh:"籃球", say:"This is a basketball."},
+      {s:"basketball", sn:"籃球", en:"throw", zh:"掟", say:"I throw the ball."},
+      {s:"basketball", sn:"籃球", en:"hoop", zh:"籃圈", say:"Throw it in the hoop."},
+      {s:"basketball", sn:"籃球", en:"jump", zh:"跳", say:"I jump high."},
+      {s:"tennis", sn:"網球", en:"tennis", zh:"網球", say:"This is a tennis ball."},
+      {s:"tennis", sn:"網球", en:"racket", zh:"球拍", say:"I hold a racket."},
+      {s:"tennis", sn:"網球", en:"hit", zh:"打", say:"I hit the ball."},
+      {s:"tennis", sn:"網球", en:"net", zh:"網", say:"The ball goes over the net."},
+      {s:"swimming", sn:"游泳", en:"swim", zh:"游水", say:"I can swim."},
+      {s:"swimming", sn:"游泳", en:"pool", zh:"泳池", say:"I swim in the pool."},
+      {s:"swimming", sn:"游泳", en:"water", zh:"水", say:"The water is blue."},
+      {s:"swimming", sn:"游泳", en:"goggles", zh:"泳鏡", say:"I wear goggles."},
+      {s:"running", sn:"跑步", en:"race", zh:"比賽", say:"It is a race."},
+      {s:"running", sn:"跑步", en:"fast", zh:"快", say:"I run fast."},
+      {s:"running", sn:"跑步", en:"medal", zh:"獎牌", say:"I win a medal."},
+      {s:"play", sn:"一齊玩", en:"play", zh:"玩", say:"Let's play."},
+      {s:"play", sn:"一齊玩", en:"team", zh:"隊", say:"We are a team."},
+      {s:"play", sn:"一齊玩", en:"win", zh:"贏", say:"We win!"},
+      {s:"play", sn:"一齊玩", en:"stop", zh:"停", say:"Please stop."},
+      {s:"play", sn:"一齊玩", en:"ball", zh:"波", say:"This is a ball."}
     ];
 
-    const sports = [{id:"all", label:"全部 / All"}].concat(
-      [...new Map(DATA.map(d => [d.s, d.sn])).entries()].map(([id, zh]) => ({id, label: zh + " / " + id}))
+    function svg(kind) {
+      const frame = (inner) =>
+        `<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="360" height="240" fill="#dceef2"/>
+          <rect x="0" y="168" width="360" height="72" fill="#7bb36a"/>
+          ${inner}
+        </svg>`;
+      const map = {
+        football: '<ellipse cx="180" cy="128" rx="54" ry="52" fill="#f4f4f4" stroke="#18231c" stroke-width="6"/><path d="M160 110h40l8 16-20 22-20-22z" fill="#18231c"/>',
+        kick: '<circle cx="86" cy="186" r="22" fill="#fff" stroke="#18231c" stroke-width="5"/><path d="M150 80c20 8 28 40 16 70l-70 30 10-36 40-18z" fill="#c45c26"/><circle cx="168" cy="62" r="16" fill="#f2c7a0"/>',
+        goal: '<rect x="70" y="40" width="220" height="130" fill="none" stroke="#18231c" stroke-width="10"/><path d="M80 50h200v110H80z" fill="#fff" opacity=".25"/><circle cx="250" cy="150" r="18" fill="#fff" stroke="#18231c" stroke-width="4"/>',
+        run: '<circle cx="150" cy="52" r="16" fill="#f2c7a0"/><path d="M148 72l18 40-40 28 14-34-20-10z" fill="#1d6a48"/><path d="M166 110l50 8M126 130l-36 30" stroke="#18231c" stroke-width="8" fill="none"/>',
+        basketball: '<circle cx="180" cy="120" r="56" fill="#c45c26" stroke="#18231c" stroke-width="6"/><path d="M124 120h112M180 64v112M142 80c28 20 48 20 76 0M142 160c28-20 48-20 76 0" stroke="#18231c" stroke-width="5" fill="none"/>',
+        throw: '<circle cx="86" cy="70" r="20" fill="#c45c26"/><circle cx="210" cy="58" r="16" fill="#f2c7a0"/><path d="M210 76l-10 50 40 8-16-30 30-8z" fill="#1d6a48"/>',
+        hoop: '<ellipse cx="180" cy="70" rx="70" ry="18" fill="none" stroke="#c45c26" stroke-width="12"/><path d="M122 78l18 90h80l18-90" fill="none" stroke="#18231c" stroke-width="4"/><line x1="180" y1="88" x2="180" y2="210" stroke="#8a6a3a" stroke-width="10"/>',
+        jump: '<circle cx="180" cy="46" r="16" fill="#f2c7a0"/><path d="M180 64l20 36-50 10 20-28z" fill="#c45c26"/><path d="M150 200c10-50 50-50 60 0" fill="none" stroke="#18231c" stroke-width="6"/>',
+        tennis: '<circle cx="180" cy="120" r="50" fill="#d6e84a" stroke="#18231c" stroke-width="6"/><path d="M150 90c30 10 40 40 20 70" fill="none" stroke="#fff" stroke-width="6"/>',
+        racket: '<ellipse cx="150" cy="90" rx="46" ry="60" fill="#8fd3c8" stroke="#18231c" stroke-width="8"/><path d="M170 140l70 70" stroke="#8a6a3a" stroke-width="12"/><path d="M120 70h60M150 50v80" stroke="#18231c" stroke-width="3"/>',
+        hit: '<ellipse cx="120" cy="120" rx="36" ry="48" fill="#8fd3c8" stroke="#18231c" stroke-width="7"/><circle cx="230" cy="90" r="22" fill="#d6e84a" stroke="#18231c" stroke-width="5"/>',
+        net: '<rect x="40" y="40" width="280" height="140" fill="#fff" stroke="#18231c" stroke-width="8"/><path d="M40 75h280M40 110h280M40 145h280M100 40v140M160 40v140M220 40v140M280 40v140" stroke="#18231c" stroke-width="3"/>',
+        swim: '<ellipse cx="180" cy="150" rx="90" ry="18" fill="#6cb6d6"/><circle cx="130" cy="110" r="14" fill="#f2c7a0"/><path d="M130 124c30 0 70 8 90 4-20 16-70 18-96 6z" fill="#1d6a48"/>',
+        pool: '<rect x="40" y="70" width="280" height="120" rx="16" fill="#4ea3c7" stroke="#18231c" stroke-width="6"/><path d="M60 110c30 10 40-10 70 0s40-10 70 0 40-10 80 0" fill="none" stroke="#fff" stroke-width="6"/>',
+        water: '<path d="M40 130c40-30 70 20 110 0s70 20 120 0v70H40z" fill="#4ea3c7"/><circle cx="120" cy="150" r="8" fill="#fff"/><circle cx="200" cy="168" r="6" fill="#fff"/>',
+        goggles: '<rect x="90" y="90" width="70" height="46" rx="16" fill="#1d6a48" stroke="#18231c" stroke-width="5"/><rect x="200" y="90" width="70" height="46" rx="16" fill="#1d6a48" stroke="#18231c" stroke-width="5"/><path d="M160 112h40" stroke="#18231c" stroke-width="6"/>',
+        race: '<path d="M40 80h40l-10 90H50z" fill="#c45c26"/><path d="M280 80h40l-10 90h-20z" fill="#1d6a48"/><rect x="80" y="70" width="200" height="24" fill="#fff" stroke="#18231c" stroke-width="4"/>',
+        fast: '<circle cx="130" cy="120" r="28" fill="#c45c26"/><path d="M170 110h90M170 130h70M170 150h50" stroke="#18231c" stroke-width="8"/>',
+        medal: '<circle cx="180" cy="140" r="42" fill="#e2b007" stroke="#18231c" stroke-width="6"/><path d="M150 40h60l-12 70h-36z" fill="#c45c26"/><text x="180" y="152" text-anchor="middle" font-size="28" font-weight="700">1</text>',
+        play: '<circle cx="120" cy="130" r="28" fill="#c45c26"/><circle cx="200" cy="90" r="16" fill="#f2c7a0"/><circle cx="250" cy="90" r="16" fill="#f2c7a0"/><path d="M190 110h70v40h-70z" fill="#1d6a48"/>',
+        team: '<circle cx="110" cy="80" r="16" fill="#f2c7a0"/><circle cx="180" cy="80" r="16" fill="#f2c7a0"/><circle cx="250" cy="80" r="16" fill="#f2c7a0"/><path d="M90 104h40v50H90zm70 0h40v50h-40zm70 0h40v50h-40z" fill="#1d6a48"/>',
+        win: '<path d="M80 150l50-90 50 90 50-90 50 90" fill="none" stroke="#e2b007" stroke-width="16"/><circle cx="180" cy="70" r="18" fill="#e2b007"/>',
+        stop: '<rect x="120" y="50" width="120" height="120" rx="16" fill="#9b2c2c" stroke="#18231c" stroke-width="6"/><rect x="150" y="96" width="60" height="28" fill="#fff"/>',
+        ball: '<circle cx="180" cy="120" r="58" fill="#fff" stroke="#18231c" stroke-width="6"/><path d="M150 90h60l10 30-40 36-40-36z" fill="#18231c"/>'
+      };
+      return frame(map[kind] || map.ball);
+    }
+
+    const sports = [{id:"all", label:"全部"}].concat(
+      [...new Map(WORDS.map(w => [w.s, w.sn])).entries()].map(([id, zh]) => ({id, label: zh}))
     );
 
-    const knownKey = "court-english-known-v1";
-    const known = new Set(JSON.parse(localStorage.getItem(knownKey) || "[]"));
     let sport = "all";
+    let i = 0;
     let quizOn = false;
-    let score = 0, asked = 0;
-
     const $ = (id) => document.getElementById(id);
-    const sportsEl = $("sports");
-    const listEl = $("list");
-    const quizEl = $("quiz");
 
-    function saveKnown() {
-      localStorage.setItem(knownKey, JSON.stringify([...known]));
+    function pool() {
+      return WORDS.filter(w => sport === "all" || w.s === sport);
     }
-
-    function filtered() {
-      const q = $("q").value.trim().toLowerCase();
-      return DATA.filter(d => {
-        const sportOk = sport === "all" || d.s === sport;
-        const text = (d.en + " " + d.zh + " " + d.ex + " " + d.sn).toLowerCase();
-        return sportOk && (!q || text.includes(q));
-      });
-    }
-
     function speak(text) {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-GB";
-      u.rate = 0.92;
+      u.rate = 0.8;
       window.speechSynthesis.speak(u);
     }
-
-    function renderChips() {
-      sportsEl.innerHTML = "";
+    function showLearn() {
+      const rows = pool();
+      if (!rows.length) return;
+      i = (i + rows.length) % rows.length;
+      const w = rows[i];
+      $("pic").innerHTML = svg(w.en);
+      $("en").textContent = w.en;
+      $("zh").textContent = w.zh;
+      $("say").textContent = w.say;
+      $("step").textContent = (i + 1) + " / " + rows.length;
+      $("label").textContent = sport === "all" ? "全部" : sports.find(s => s.id === sport).label;
+    }
+    function chips() {
+      const nav = $("topics");
+      nav.innerHTML = "";
       sports.forEach(s => {
         const b = document.createElement("button");
-        b.className = "chip";
+        b.className = "topic";
         b.type = "button";
         b.textContent = s.label;
         b.setAttribute("aria-pressed", String(s.id === sport));
-        b.addEventListener("click", () => { sport = s.id; render(); });
-        sportsEl.appendChild(b);
+        b.addEventListener("click", () => { sport = s.id; i = 0; if (quizOn) ask(); else { showLearn(); speak(pool()[0].en); } chips(); });
+        nav.appendChild(b);
       });
     }
-
-    function renderList(rows) {
-      listEl.innerHTML = "";
-      rows.forEach(d => {
-        const id = d.s + ":" + d.en;
-        const art = document.createElement("article");
-        art.className = "entry";
-        art.innerHTML = `
-          <div>
-            <h3 class="en">${d.en}<span class="pos">${d.pos}</span></h3>
-            <p class="zh">${d.zh}</p>
-          </div>
-          <p class="ex">${d.ex}</p>
-          <div class="actions">
-            <button class="iconbtn" type="button" data-say="${d.en}">聽發音</button>
-            <button class="iconbtn ${known.has(id) ? "known" : ""}" type="button" data-know="${id}">${known.has(id) ? "已記住" : "記住了"}</button>
-          </div>`;
-        listEl.appendChild(art);
-      });
-    }
-
-    function updateMeta(rows) {
-      const label = sports.find(s => s.id === sport).label;
-      $("sportLabel").textContent = label;
-      $("count").textContent = rows.length + " words";
-      const scope = DATA.filter(d => sport === "all" || d.s === sport);
-      const remembered = scope.filter(d => known.has(d.s + ":" + d.en)).length;
-      $("knownMeta").textContent = remembered + " / " + scope.length + " remembered";
-      $("bar").style.width = (scope.length ? (remembered / scope.length) * 100 : 0) + "%";
-      $("sideTitle").textContent = quizOn ? "小測進行中" : (sport === "all" ? "詞彙本" : label);
-    }
-
-    function nextQuestion() {
-      const pool = filtered();
-      if (pool.length < 4) {
-        $("qPrompt").textContent = "詞彙太少，換一個分類或清空搜尋再測。";
-        $("choices").innerHTML = "";
-        return;
-      }
-      const item = pool[Math.floor(Math.random() * pool.length)];
-      const others = pool.filter(x => x.en !== item.en).sort(() => Math.random() - 0.5).slice(0, 3);
-      const options = [item, ...others].sort(() => Math.random() - 0.5);
-      $("qPrompt").textContent = item.zh + "（" + item.sn + "）";
-      $("qMeta").textContent = "揀正確英文詞 · 已答 " + asked + " 題";
+    function ask() {
+      const rows = pool();
+      const w = rows[Math.floor(Math.random() * rows.length)];
+      const other = rows.filter(x => x.en !== w.en).sort(() => Math.random() - 0.5)[0] || w;
+      const opts = [w, other].sort(() => Math.random() - 0.5);
+      $("qpic").innerHTML = svg(w.en);
+      $("msg").textContent = "慢慢揀。";
       const box = $("choices");
       box.innerHTML = "";
-      options.forEach(opt => {
+      opts.forEach(opt => {
         const b = document.createElement("button");
         b.className = "choice";
         b.type = "button";
-        b.textContent = opt.en + "  ·  " + opt.pos;
+        b.textContent = opt.en + "  " + opt.zh;
         b.addEventListener("click", () => {
-          asked += 1;
-          const ok = opt.en === item.en;
-          if (ok) score += 1;
-          [...box.children].forEach(ch => {
-            if (ch.textContent.startsWith(item.en)) ch.classList.add("correct");
-          });
-          if (!ok) b.classList.add("wrong");
-          $("score").textContent = score + " / " + asked;
-          speak(item.en);
+          const ok = opt.en === w.en;
+          b.classList.add(ok ? "ok" : "no");
+          $("msg").textContent = ok ? "好棒！" : "再試一次。";
+          speak(ok ? w.en : "try again");
         }, { once: true });
         box.appendChild(b);
       });
     }
 
-    function render() {
-      renderChips();
-      const rows = filtered();
-      updateMeta(rows);
-      if (quizOn) {
-        listEl.style.display = "none";
-        quizEl.style.display = "block";
-        $("modeBtn").textContent = "返回詞彙";
-        $("nextQuiz").hidden = true;
-      } else {
-        listEl.style.display = "grid";
-        quizEl.style.display = "none";
-        $("modeBtn").textContent = "小測模式";
-        renderList(rows);
-      }
-    }
-
-    listEl.addEventListener("click", (e) => {
-      const say = e.target.getAttribute("data-say");
-      const know = e.target.getAttribute("data-know");
-      if (say) speak(say);
-      if (know) {
-        if (known.has(know)) known.delete(know); else known.add(know);
-        saveKnown();
-        render();
-      }
-    });
-
-    $("q").addEventListener("input", render);
-    $("modeBtn").addEventListener("click", () => {
+    $("prev").onclick = () => { i -= 1; showLearn(); speak(pool()[i].en); };
+    $("next").onclick = () => { i += 1; showLearn(); speak(pool()[i].en); };
+    $("hear").onclick = () => speak(pool()[i].en);
+    $("again").onclick = ask;
+    $("mode").onclick = () => {
       quizOn = !quizOn;
-      if (quizOn) { score = 0; asked = 0; $("score").textContent = "0 / 0"; nextQuestion(); }
-      render();
-    });
-    $("again").addEventListener("click", nextQuestion);
+      $("learn").style.display = quizOn ? "none" : "grid";
+      $("quiz").style.display = quizOn ? "grid" : "none";
+      $("mode").textContent = quizOn ? "返回圖卡" : "開始小測";
+      if (quizOn) ask();
+    };
 
-    render();
+    chips();
+    showLearn();
   </script>
 </body>
 </html>

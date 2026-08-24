@@ -1,19 +1,18 @@
-# Court English · 英文科運動詞彙
+# 運動英文 · Sports Words
 
-課堂用英文運動詞彙頁。單頁 HTML，可直接開檔，也可放上 GitHub Pages。
+給輕度智障小學生的運動英文圖卡。一張圖、一個詞、一個大掣聽發音。
 
-## 有什麼
+## 點用
 
-- 7 類運動：足球、籃球、網球、游泳、田徑、羽毛球、排球
-- 56 個詞條：英文、詞性、中文、例句
-- 瀏覽器發音（英式）
-- 「記住了」進度存在本機
-- 小測：睇中文揀英文
+- 揀運動
+- 撳「聽英文」
+- 撳上一張 / 下一張
+- 「開始小測」：睇圖，揀英文（兩個選擇）
 
-## 本機預覽
+24 個淺白詞：football, kick, goal, run, basketball, throw, hoop, jump, tennis, racket, hit, net, swim, pool, water, goggles, race, fast, medal, play, team, win, stop, ball。
 
-用瀏覽器打開 `index.html`。
+## 網站
 
-## GitHub Pages
+https://beelim562-pixel.github.io/sports-english-vocab/
 
-這個 repo 的網站入口是根目錄 `index.html`。
+本機打開 `index.html` 就可以。
